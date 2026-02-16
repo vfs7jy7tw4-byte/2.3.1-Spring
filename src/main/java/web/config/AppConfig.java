@@ -10,7 +10,7 @@ import org.springframework.web.servlet.view.InternalResourceViewResolver;
 
 @Configuration
 @EnableWebMvc
-@ComponentScan(basePackages = "web")
+@ComponentScan(basePackages = "web.controller")
 public class AppConfig implements WebMvcConfigurer {
 
     @Override
@@ -18,12 +18,6 @@ public class AppConfig implements WebMvcConfigurer {
         registry.jsp("/WEB-INF/views/", ".jsp");
     }
 
-    @Bean
-    public InternalResourceViewResolver viewResolver() {
-        InternalResourceViewResolver r = new InternalResourceViewResolver();
-        r.setPrefix("/WEB-INF/views/");
-        r.setSuffix(".jsp");
-        return r;
-    }
+
 }
 

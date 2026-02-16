@@ -25,13 +25,13 @@
             <td>
 
                 <!-- Delete -->
-                <form action="delete" method="post" style="display:inline;">
+                <form action="${pageContext.request.contextPath}/delete" method="post" style="display:inline;">
                     <input type="hidden" name="id" value="${user.id}" />
                     <input type="submit" value="Delete"/>
                 </form>
 
                 <!-- Update -->
-                <form action="update" method="post" style="display:inline;">
+                <form action="${pageContext.request.contextPath}/update" method="post" style="display:inline;">
                     <input type="hidden" name="id" value="${user.id}" />
                     <input type="text" name="name" value="${user.name}" />
                     <input type="text" name="email" value="${user.email}" />
@@ -45,7 +45,7 @@
 
 <h3>Add User</h3>
 
-<form action="add" method="post">
+<form action="${pageContext.request.contextPath}/add" method="post">
     Name: <input type="text" name="name"/>
     Email: <input type="text" name="email"/>
     <input type="submit" value="Add"/>

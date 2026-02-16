@@ -1,10 +1,12 @@
 package web.controller;
 
-import web.model.User;
-import web.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import web.model.User;
+import web.service.UserService;
 
 @Controller
 public class UserController {
@@ -14,6 +16,7 @@ public class UserController {
     public UserController(UserService userService) {
         this.userService = userService;
     }
+
     @GetMapping("/")
     public String home() {
         return "redirect:/users";
@@ -28,7 +31,6 @@ public class UserController {
     @PostMapping("/add")
     public String addUser(@RequestParam String name,
                           @RequestParam String email) {
-
         userService.save(new User(name, email));
         return "redirect:/users";
     }
@@ -45,14 +47,15 @@ public class UserController {
                              @RequestParam String email) {
 
         User user = userService.getById(id);
+        if (user == null) {
+
+            return "redirect:/users";
+        }
+
         user.setName(name);
         user.setEmail(email);
         userService.update(user);
 
         return "redirect:/users";
-
-
     }
 }
-
-
